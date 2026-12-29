@@ -7,7 +7,6 @@
   <meta name="theme-color" content="#102b50">
   <meta name="description" content="SwiftHaul Logistics provides reliable courier services and shipment tracking worldwide.">
   <title>SwiftHaul Logistics | Worldwide Shipment Tracking</title>
-
   <link rel="manifest" href="/manifest.json">
 
   <style>
@@ -21,11 +20,7 @@
       --white: #ffffff;
       --border: #dce4ef;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
@@ -33,13 +28,11 @@
       color: var(--text);
       line-height: 1.6;
     }
-
     header {
       background: var(--navy);
       color: white;
       padding: 18px 5%;
     }
-
     .header-inner {
       max-width: 1150px;
       margin: auto;
@@ -49,34 +42,24 @@
       gap: 15px;
       flex-wrap: wrap;
     }
-
     .brand {
       font-size: 23px;
       font-weight: bold;
       letter-spacing: .3px;
     }
-
-    .brand span {
-      color: #69c5ff;
-    }
-
+    .brand span { color: #69c5ff; }
     nav {
       display: flex;
       align-items: center;
       gap: 20px;
       flex-wrap: wrap;
     }
-
     nav a {
       color: white;
       text-decoration: none;
       font-size: 14px;
     }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
+    nav a:hover { text-decoration: underline; }
     select {
       padding: 9px;
       border: 1px solid var(--border);
@@ -84,26 +67,22 @@
       background: white;
       color: var(--text);
     }
-
     .hero {
       background: linear-gradient(130deg, #102b50, #1769aa);
       color: white;
       text-align: center;
       padding: 75px 20px 85px;
     }
-
     .hero h1 {
       font-size: clamp(30px, 5vw, 48px);
       margin: 0 0 12px;
     }
-
     .hero p {
       max-width: 650px;
       margin: 0 auto 25px;
       color: #e3efff;
       font-size: 17px;
     }
-
     .hero-button {
       display: inline-block;
       background: white;
@@ -113,20 +92,17 @@
       text-decoration: none;
       font-weight: bold;
     }
-
     main {
       max-width: 1100px;
       margin: auto;
       padding: 35px 18px;
     }
-
     .section-title {
       text-align: center;
       color: var(--navy);
       margin: 10px 0 25px;
       font-size: 27px;
     }
-
     .tracking-card {
       background: white;
       padding: 28px;
@@ -136,18 +112,15 @@
       margin: -65px auto 45px;
       position: relative;
     }
-
     .tracking-card h2 {
       color: var(--navy);
       margin-top: 0;
     }
-
     .tracking-form {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
-
     .tracking-form input {
       flex: 1;
       min-width: 190px;
@@ -156,7 +129,6 @@
       border-radius: 7px;
       font-size: 16px;
     }
-
     button {
       background: var(--blue);
       color: white;
@@ -167,32 +139,22 @@
       font-size: 15px;
       font-weight: bold;
     }
-
-    button:hover {
-      background: var(--navy);
-    }
-
+    button:hover { background: var(--navy); }
     button:disabled {
       opacity: .6;
       cursor: wait;
     }
-
-    #result {
-      margin-top: 24px;
-    }
-
+    #result { margin-top: 24px; }
     .tracking-result {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 20px;
       background: #fbfdff;
     }
-
     .tracking-result h3 {
       color: var(--navy);
       margin: 12px 0;
     }
-
     .location-box {
       background: #eaf4ff;
       border-left: 5px solid var(--blue);
@@ -200,19 +162,16 @@
       padding: 15px;
       margin: 15px 0;
     }
-
     .location-box strong {
       display: block;
       color: var(--navy);
       margin-bottom: 5px;
     }
-
     .location-value {
       font-size: 19px;
       font-weight: bold;
       color: var(--blue);
     }
-
     .status-pill {
       display: inline-block;
       background: #e4f5ec;
@@ -222,14 +181,12 @@
       font-size: 13px;
       font-weight: bold;
     }
-
     .shipment-details {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
       margin: 18px 0;
     }
-
     .detail-item {
       background: white;
       border: 1px solid var(--border);
@@ -237,28 +194,19 @@
       padding: 12px;
       overflow-wrap: anywhere;
     }
-
     .detail-item small {
       display: block;
       color: var(--muted);
       margin-bottom: 4px;
     }
-
-    .detail-item strong {
-      color: var(--navy);
-    }
-
-    .journey {
-      margin-top: 25px;
-    }
-
+    .detail-item strong { color: var(--navy); }
+    .journey { margin-top: 25px; }
     .journey-item {
       border-left: 3px solid var(--blue);
       padding: 2px 0 17px 18px;
       margin-left: 7px;
       position: relative;
     }
-
     .journey-item::before {
       content: "";
       position: absolute;
@@ -269,29 +217,20 @@
       border-radius: 50%;
       background: var(--blue);
     }
-
-    .journey-item p {
-      margin: 3px 0;
-    }
-
-    .journey-item strong {
-      color: var(--navy);
-    }
-
+    .journey-item p { margin: 3px 0; }
+    .journey-item strong { color: var(--navy); }
     .message {
       padding: 13px;
       border-radius: 7px;
       background: #fff4e5;
       color: #80520b;
     }
-
     .services {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
       margin-bottom: 45px;
     }
-
     .service-card {
       background: white;
       padding: 24px;
@@ -299,32 +238,22 @@
       box-shadow: 0 3px 15px rgba(16, 43, 80, .06);
       text-align: center;
     }
-
-    .service-icon {
-      font-size: 34px;
-    }
-
+    .service-icon { font-size: 34px; }
     .service-card h3 {
       color: var(--navy);
       margin-bottom: 8px;
     }
-
     .service-card p {
       color: var(--muted);
       font-size: 14px;
     }
-
     .about {
       background: white;
       padding: 28px;
       border-radius: 12px;
       margin-bottom: 35px;
     }
-
-    .about h2 {
-      color: var(--navy);
-    }
-
+    .about h2 { color: var(--navy); }
     .support {
       background: var(--navy);
       color: white;
@@ -333,17 +262,13 @@
       text-align: center;
       margin-bottom: 35px;
     }
-
-    .support h2 {
-      margin-top: 0;
-    }
-
+    .support h2 { margin-top: 0; }
     .support a {
       color: #80d0ff;
       font-weight: bold;
       overflow-wrap: anywhere;
     }
-
+    .support-contact { margin: 12px 0; }
     footer {
       background: #0b1e38;
       color: #d7e2f1;
@@ -351,40 +276,16 @@
       padding: 25px 15px;
       font-size: 13px;
     }
-
-    footer p {
-      margin: 5px;
-    }
-
+    footer p { margin: 5px; }
     @media (max-width: 600px) {
-      header {
-        padding: 16px;
-      }
-
-      .header-inner {
-        align-items: flex-start;
-      }
-
-      nav {
-        gap: 12px;
-      }
-
-      .hero {
-        padding: 65px 18px 80px;
-      }
-
-      .tracking-card {
-        padding: 20px;
-      }
-
-      .tracking-form {
-        flex-direction: column;
-      }
-
+      header { padding: 16px; }
+      .header-inner { align-items: flex-start; }
+      nav { gap: 12px; }
+      .hero { padding: 65px 18px 80px; }
+      .tracking-card { padding: 20px; }
+      .tracking-form { flex-direction: column; }
       .tracking-form input,
-      .tracking-form button {
-        width: 100%;
-      }
+      .tracking-form button { width: 100%; }
     }
   </style>
 </head>
@@ -394,13 +295,11 @@
 <header>
   <div class="header-inner">
     <div class="brand">SwiftHaul <span>Logistics</span></div>
-
     <nav>
       <a href="#home" data-i18n="home">Home</a>
       <a href="#tracking" data-i18n="tracking">Track Shipment</a>
       <a href="#services" data-i18n="services">Services</a>
       <a href="#support" data-i18n="support">Support</a>
-
       <select id="language" aria-label="Choose language">
         <option value="en">English</option>
         <option value="fr">Français</option>
@@ -425,14 +324,12 @@
 </section>
 
 <main>
-
   <section class="tracking-card" id="tracking">
     <h2 data-i18n="trackTitle">Track Your Shipment</h2>
     <p data-i18n="trackDescription">
       Enter your tracking number below to view your shipment status,
       latest recorded location and delivery journey.
     </p>
-
     <form class="tracking-form" id="trackingForm">
       <input
         type="text"
@@ -445,13 +342,11 @@
         Track Shipment
       </button>
     </form>
-
     <div id="result" aria-live="polite"></div>
   </section>
 
   <section id="services">
     <h2 class="section-title" data-i18n="servicesTitle">Our Services</h2>
-
     <div class="services">
       <div class="service-card">
         <div class="service-icon">🚚</div>
@@ -460,7 +355,6 @@
           Dependable shipment handling and delivery services.
         </p>
       </div>
-
       <div class="service-card">
         <div class="service-icon">📦</div>
         <h3 data-i18n="trackingTitle">Shipment Tracking</h3>
@@ -468,7 +362,6 @@
           Follow your shipment status and its latest recorded location.
         </p>
       </div>
-
       <div class="service-card">
         <div class="service-icon">🔒</div>
         <h3 data-i18n="secureTitle">Secure Handling</h3>
@@ -493,13 +386,16 @@
     <p data-i18n="supportText">
       Need help with a shipment or have a question? Contact our support team.
     </p>
-    <p>
+    <p class="support-contact">
       <a href="mailto:swifthaullogistics13@gmail.com">
         swifthaullogistics13@gmail.com
       </a>
     </p>
+    <p class="support-contact">
+      <span data-i18n="phoneLabel">Phone</span>:
+      <a href="tel:+12012943062">+1 201 294 3062</a>
+    </p>
   </section>
-
 </main>
 
 <footer>
@@ -531,6 +427,7 @@
       aboutText: "Established in 2017, SwiftHaul Logistics is committed to providing reliable courier and logistics services. We believe in keeping customers informed with shipment updates from collection to delivery.",
       supportTitle: "Customer Support",
       supportText: "Need help with a shipment or have a question? Contact our support team.",
+      phoneLabel: "Phone",
       footerText: "Reliable Delivery. Every Step of the Way.",
       number: "Tracking Number",
       status: "Shipment Status",
@@ -571,6 +468,7 @@
       aboutText: "Fondée en 2017, SwiftHaul Logistics s'engage à fournir des services de messagerie et de logistique fiables.",
       supportTitle: "Service client",
       supportText: "Besoin d'aide ? Contactez notre équipe.",
+      phoneLabel: "Téléphone",
       footerText: "Livraison fiable. À chaque étape.",
       number: "Numéro de suivi",
       status: "Statut",
@@ -611,6 +509,7 @@
       aboutText: "Fundada en 2017, SwiftHaul Logistics ofrece servicios de mensajería y logística confiables.",
       supportTitle: "Atención al cliente",
       supportText: "¿Necesita ayuda? Contacte con nuestro equipo.",
+      phoneLabel: "Teléfono",
       footerText: "Entrega confiable. En cada paso.",
       number: "Número de seguimiento",
       status: "Estado del envío",
@@ -651,6 +550,7 @@
       aboutText: "SwiftHaul Logistics wurde 2017 gegründet und bietet zuverlässige Kurier- und Logistikdienste.",
       supportTitle: "Kundenservice",
       supportText: "Benötigen Sie Hilfe? Kontaktieren Sie unser Team.",
+      phoneLabel: "Telefon",
       footerText: "Zuverlässige Lieferung. Bei jedem Schritt.",
       number: "Sendungsnummer",
       status: "Sendungsstatus",
@@ -691,6 +591,7 @@
       aboutText: "Fundada em 2017, a SwiftHaul Logistics oferece serviços confiáveis de courier e logística.",
       supportTitle: "Atendimento ao cliente",
       supportText: "Precisa de ajuda? Entre em contato com nossa equipe.",
+      phoneLabel: "Telefone",
       footerText: "Entrega confiável. Em cada etapa.",
       number: "Número de rastreamento",
       status: "Status do envio",
@@ -731,6 +632,7 @@
       aboutText: "Fondata nel 2017, SwiftHaul Logistics offre servizi di corriere e logistica affidabili.",
       supportTitle: "Assistenza clienti",
       supportText: "Hai bisogno di aiuto? Contatta il nostro team.",
+      phoneLabel: "Telefono",
       footerText: "Consegne affidabili. In ogni fase.",
       number: "Numero di tracciamento",
       status: "Stato della spedizione",
