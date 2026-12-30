@@ -4,151 +4,320 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102b50">
-  <meta name="description" content="SwiftHaul Logistics provides courier services and shipment tracking worldwide.">
-  <title>SwiftHaul Logistics | Worldwide Shipment Tracking</title>
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="description" content="SwiftHaul Logistics provides courier services and shipment tracking. Track your shipment and contact our support team.">
+  <meta name="robots" content="index, follow">
+  <title>SwiftHaul Logistics | International Courier & Shipment Tracking</title>
   <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --navy: #102b50;
-      --blue: #1769aa;
-      --light: #f3f6fb;
+      --navy: #0b1f3a;
+      --navy-light: #142f52;
+      --blue: #1675c1;
+      --blue-light: #eaf4ff;
+      --cyan: #5bc5f5;
       --green: #168653;
-      --text: #263449;
-      --muted: #65758b;
+      --light: #f4f7fb;
       --white: #ffffff;
-      --border: #dce4ef;
+      --text: #26364b;
+      --muted: #718096;
+      --border: #e1e8f0;
+      --shadow: 0 12px 35px rgba(11,31,58,.08);
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: "DM Sans", Arial, sans-serif;
       background: var(--light);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .topbar {
+      background: #07172c;
+      color: #dce9f8;
+      padding: 8px 5%;
+      font-size: 12px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar a {
+      color: #b8e3ff;
+      text-decoration: none;
     }
 
     header {
       background: var(--navy);
       color: white;
-      padding: 18px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 5px 20px rgba(0,0,0,.12);
     }
 
     .header-inner {
-      max-width: 1150px;
+      max-width: 1200px;
       margin: auto;
+      padding: 16px 5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
 
     .brand {
-      font-size: 23px;
-      font-weight: bold;
-      letter-spacing: .3px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: white;
+      text-decoration: none;
+      min-width: 190px;
     }
 
-    .brand span { color: #69c5ff; }
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2c9be5, #1260a7);
+      color: white;
+      font-family: Manrope, sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      box-shadow: 0 5px 15px rgba(22,117,193,.3);
+    }
+
+    .brand-name {
+      font-family: Manrope, sans-serif;
+      font-size: 19px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .brand-name span {
+      display: block;
+      color: var(--cyan);
+    }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 20px;
+      justify-content: flex-end;
+      gap: 23px;
       flex-wrap: wrap;
     }
 
     nav a {
-      color: white;
+      color: #e7eff9;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .2s;
     }
 
-    nav a:hover { text-decoration: underline; }
+    nav a:hover { color: var(--cyan); }
 
     select {
-      padding: 9px;
-      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border: 1px solid rgba(255,255,255,.25);
       border-radius: 7px;
-      background: white;
-      color: var(--text);
+      background: #17385f;
+      color: white;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
     }
 
+    select option { color: #172b43; background: white; }
+
     .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 475px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 90px 20px 125px;
       background:
-        linear-gradient(90deg, rgba(10, 30, 58, .88), rgba(16, 43, 80, .52)),
-        url("https://images.unsplash.com/photo-1700716465891-9e5e9f501d7d?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000");
+        linear-gradient(110deg, rgba(5,22,43,.94), rgba(9,37,69,.78), rgba(10,42,76,.55)),
+        url("https://images.unsplash.com/photo-1700716465891-9e5e9f501d7d?auto=format&fit=crop&fm=jpg&q=85&w=2200");
       background-size: cover;
       background-position: center;
-      color: white;
-      text-align: center;
-      padding: 100px 20px 115px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #bde7ff;
+      border: 1px solid rgba(189,231,255,.4);
+      background: rgba(255,255,255,.08);
+      border-radius: 30px;
+      padding: 7px 15px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: clamp(30px, 5vw, 48px);
-      margin: 0 0 12px;
+      font-family: Manrope, sans-serif;
+      font-size: clamp(34px, 5.5vw, 57px);
+      line-height: 1.13;
+      letter-spacing: -1.8px;
+      margin: 0 0 20px;
+      font-weight: 800;
     }
 
     .hero p {
       max-width: 650px;
-      margin: 0 auto 25px;
-      color: #e3efff;
-      font-size: 17px;
+      margin: 0 auto 30px;
+      color: #e0ebf8;
+      font-size: 16px;
     }
 
-    .hero-button {
-      display: inline-block;
-      background: white;
-      color: var(--navy);
-      padding: 12px 22px;
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .primary-button,
+    .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 23px;
       border-radius: 7px;
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform .2s, background .2s;
+    }
+
+    .primary-button {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 7px 20px rgba(22,117,193,.28);
+    }
+
+    .primary-button:hover {
+      background: #258bd8;
+      transform: translateY(-2px);
+    }
+
+    .secondary-button {
+      border: 1px solid rgba(255,255,255,.65);
+      color: white;
+      background: rgba(255,255,255,.07);
+    }
+
+    .secondary-button:hover {
+      background: rgba(255,255,255,.16);
     }
 
     main {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: auto;
-      padding: 35px 18px;
-    }
-
-    .section-title {
-      text-align: center;
-      color: var(--navy);
-      margin: 10px 0 25px;
-      font-size: 27px;
+      padding: 0 22px 45px;
     }
 
     .tracking-card {
       background: white;
-      padding: 28px;
-      border-radius: 13px;
-      box-shadow: 0 5px 22px rgba(16, 43, 80, .08);
-      max-width: 780px;
-      margin: -65px auto 45px;
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: 0 15px 45px rgba(11,31,58,.11);
+      max-width: 850px;
+      margin: -68px auto 65px;
       position: relative;
+      z-index: 2;
+      border: 1px solid #edf1f6;
     }
 
-    .tracking-card h2 { color: var(--navy); margin-top: 0; }
+    .tracking-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .tracking-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--blue-light);
+      color: var(--blue);
+      border-radius: 11px;
+      font-size: 23px;
+    }
+
+    .tracking-card h2 {
+      font-family: Manrope, sans-serif;
+      color: var(--navy);
+      margin: 0 0 5px;
+      font-size: 22px;
+    }
+
+    .tracking-card p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 13px;
+    }
 
     .tracking-form {
       display: flex;
       gap: 10px;
-      flex-wrap: wrap;
+      margin-top: 20px;
     }
 
     .tracking-form input {
       flex: 1;
-      min-width: 190px;
-      padding: 14px;
-      border: 1px solid var(--border);
+      min-width: 0;
+      padding: 15px 16px;
+      border: 1px solid #d8e1ec;
       border-radius: 7px;
-      font-size: 16px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    .tracking-form input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(22,117,193,.12);
     }
 
     button {
@@ -156,29 +325,42 @@
       color: white;
       border: none;
       border-radius: 7px;
-      padding: 14px 22px;
+      padding: 14px 23px;
       cursor: pointer;
-      font-size: 15px;
-      font-weight: bold;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .2s;
     }
 
     button:hover { background: var(--navy); }
     button:disabled { opacity: .6; cursor: wait; }
 
-    #result { margin-top: 24px; }
+    .tracking-note {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    #result { margin-top: 23px; }
 
     .tracking-result {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 20px;
+      padding: 22px;
       background: #fbfdff;
+      overflow-wrap: anywhere;
     }
 
-    .tracking-result h3 { color: var(--navy); margin: 12px 0; }
+    .tracking-result h3 {
+      font-family: Manrope, sans-serif;
+      color: var(--navy);
+      margin: 12px 0;
+    }
 
     .location-box {
-      background: #eaf4ff;
-      border-left: 5px solid var(--blue);
+      background: #edf6ff;
+      border-left: 4px solid var(--blue);
       border-radius: 7px;
       padding: 15px;
       margin: 15px 0;
@@ -188,11 +370,12 @@
       display: block;
       color: var(--navy);
       margin-bottom: 5px;
+      font-size: 12px;
     }
 
     .location-value {
-      font-size: 19px;
-      font-weight: bold;
+      font-size: 18px;
+      font-weight: 800;
       color: var(--blue);
     }
 
@@ -202,14 +385,14 @@
       color: #126c40;
       padding: 5px 12px;
       border-radius: 30px;
-      font-size: 13px;
-      font-weight: bold;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .shipment-details {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
       margin: 18px 0;
     }
 
@@ -217,7 +400,7 @@
       background: white;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px;
+      padding: 13px;
       overflow-wrap: anywhere;
     }
 
@@ -247,9 +430,11 @@
       height: 13px;
       border-radius: 50%;
       background: var(--blue);
+      border: 2px solid white;
+      box-shadow: 0 0 0 1px var(--blue);
     }
 
-    .journey-item p { margin: 3px 0; }
+    .journey-item p { margin: 3px 0; font-size: 13px; }
     .journey-item strong { color: var(--navy); }
 
     .message {
@@ -257,143 +442,373 @@
       border-radius: 7px;
       background: #fff4e5;
       color: #80520b;
+      font-size: 13px;
     }
 
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-bottom: 45px;
-    }
-
-    .service-card {
-      background: white;
-      border-radius: 11px;
-      box-shadow: 0 3px 15px rgba(16, 43, 80, .08);
-      overflow: hidden;
+    .section-heading {
       text-align: center;
-      transition: transform .2s ease, box-shadow .2s ease;
+      max-width: 650px;
+      margin: 0 auto 30px;
     }
 
-    .service-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 22px rgba(16, 43, 80, .13);
-    }
-
-    .service-card img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
+    .section-kicker {
       display: block;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
-    .service-content { padding: 20px 22px 24px; }
-
-    .service-card h3 {
+    .section-title {
+      font-family: Manrope, sans-serif;
       color: var(--navy);
-      margin: 0 0 8px;
+      margin: 0 0 9px;
+      font-size: clamp(25px, 3vw, 32px);
+      letter-spacing: -.6px;
     }
 
-    .service-card p {
+    .section-description {
       color: var(--muted);
       font-size: 14px;
       margin: 0;
     }
 
+    .services-section { padding: 5px 0 65px; }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid #edf1f6;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 17px 35px rgba(11,31,58,.13);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+      background: #e8eef5;
+    }
+
+    .service-content { padding: 22px; }
+
+    .service-number {
+      display: inline-block;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .service-card h3 {
+      font-family: Manrope, sans-serif;
+      color: var(--navy);
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
     .about {
       background: white;
-      padding: 25px;
-      border-radius: 12px;
-      margin-bottom: 35px;
+      padding: 28px;
+      border-radius: 14px;
+      margin-bottom: 65px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 25px;
+      gap: 35px;
       align-items: center;
+      box-shadow: var(--shadow);
+      border: 1px solid #edf1f6;
+    }
+
+    .about-copy { padding: 10px; }
+
+    .about h2 {
+      font-family: Manrope, sans-serif;
+      color: var(--navy);
+      margin: 0 0 14px;
+      font-size: 27px;
+      line-height: 1.25;
+    }
+
+    .about p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
     }
 
     .about img {
       width: 100%;
-      height: 280px;
+      height: 300px;
       object-fit: cover;
-      border-radius: 9px;
+      border-radius: 10px;
       display: block;
-    }
-
-    .about h2 {
-      color: var(--navy);
-      margin-top: 0;
+      background: #e8eef5;
     }
 
     .support {
-      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #0b1f3a, #153d68);
       color: white;
-      padding: 35px 20px;
-      border-radius: 12px;
+      padding: 45px 25px;
+      border-radius: 14px;
       text-align: center;
-      margin-bottom: 35px;
+      margin-bottom: 45px;
     }
 
-    .support h2 { margin-top: 0; }
+    .support::before,
+    .support::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      width: 230px;
+      height: 230px;
+      pointer-events: none;
+    }
 
-    .support a {
-      color: #80d0ff;
-      font-weight: bold;
+    .support::before { top: -145px; left: -70px; }
+    .support::after { bottom: -165px; right: -65px; }
+
+    .support-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .support h2 {
+      font-family: Manrope, sans-serif;
+      margin: 0 0 8px;
+      font-size: 27px;
+    }
+
+    .support p {
+      color: #d5e3f2;
+      font-size: 14px;
+      margin: 0 auto 18px;
+      max-width: 570px;
+    }
+
+    .support-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .support-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 7px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.2);
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
       overflow-wrap: anywhere;
     }
 
-    .support-contact { margin: 12px 0; }
-    .support .whatsapp-link { color: #25D366; }
+    .support-links a:hover { background: rgba(255,255,255,.17); }
+    .support-links .whatsapp-link { color: #8ff0b2; }
 
     footer {
-      background: #0b1e38;
-      color: #d7e2f1;
-      text-align: center;
-      padding: 25px 15px;
-      font-size: 13px;
+      background: #07172c;
+      color: #c5d3e4;
+      padding: 36px 20px 20px;
     }
 
-    footer p { margin: 5px; }
+    .footer-inner {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 30px;
+      padding-bottom: 25px;
+    }
 
-    .photo-credit {
-      font-size: 11px;
+    .footer-brand {
+      color: white;
+      font-family: Manrope, sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand span { color: var(--cyan); }
+
+    .footer-description {
       color: #aebed1;
-      margin-top: 12px;
+      font-size: 12px;
+      max-width: 320px;
+      margin: 0;
     }
+
+    .footer-heading {
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      color: #b7c7d9;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    .footer-bottom {
+      max-width: 1150px;
+      margin: auto;
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 17px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #91a4ba;
+    }
+
+    .photo-credit { margin: 0; }
 
     .photo-credit a {
-      color: #c9e6ff;
+      color: #bde7ff;
       text-decoration: underline;
     }
 
-    @media (max-width: 700px) {
-      .about { grid-template-columns: 1fr; }
-      .about img { height: 220px; }
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #5bc5f5;
+      outline-offset: 3px;
     }
 
-    @media (max-width: 600px) {
-      header { padding: 16px; }
+    @media (max-width: 850px) {
       .header-inner { align-items: flex-start; }
-      nav { gap: 12px; }
-      .hero { padding: 75px 18px 90px; }
-      .tracking-card { padding: 20px; }
-      .tracking-form { flex-direction: column; }
+      nav { gap: 13px; }
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
 
+    @media (max-width: 650px) {
+      .topbar-inner { justify-content: center; text-align: center; }
+      .header-inner {
+        flex-direction: column;
+        align-items: center;
+        padding: 14px 16px;
+        gap: 13px;
+      }
+
+      .brand { justify-content: center; }
+      nav { justify-content: center; gap: 12px 16px; }
+      nav a { font-size: 12px; }
+
+      .hero {
+        min-height: 420px;
+        padding: 72px 18px 105px;
+      }
+
+      .hero h1 { letter-spacing: -1px; }
+      .hero p { font-size: 14px; }
+
+      main { padding-left: 15px; padding-right: 15px; }
+
+      .tracking-card {
+        padding: 22px 18px;
+        margin-top: -58px;
+        margin-bottom: 52px;
+      }
+
+      .tracking-form { flex-direction: column; }
       .tracking-form input,
       .tracking-form button { width: 100%; }
+
+      .services { grid-template-columns: 1fr; }
+      .service-card img { height: 205px; }
+
+      .about {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 20px;
+        margin-bottom: 50px;
+      }
+
+      .about-copy { padding: 5px; }
+      .about img { height: 220px; }
+
+      .support { padding: 35px 18px; }
+      .support-links { flex-direction: column; align-items: stretch; }
+
+      .footer-inner { grid-template-columns: 1fr; gap: 22px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
+<div class="topbar">
+  <div class="topbar-inner">
+    <span data-i18n="topMessage">International courier solutions and shipment support</span>
+    <a href="mailto:swifthaullogistics13@gmail.com">swifthaullogistics13@gmail.com</a>
+  </div>
+</div>
+
 <header>
   <div class="header-inner">
-    <div class="brand">SwiftHaul <span>Logistics</span></div>
+    <a class="brand" href="#home" aria-label="SwiftHaul Logistics homepage">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">SwiftHaul <span>Logistics</span></span>
+    </a>
 
-    <nav>
+    <nav aria-label="Main navigation">
       <a href="#home" data-i18n="home">Home</a>
       <a href="#tracking" data-i18n="tracking">Track Shipment</a>
       <a href="#services" data-i18n="services">Services</a>
+      <a href="#about" data-i18n="aboutNav">About</a>
       <a href="#support" data-i18n="support">Support</a>
 
       <select id="language" aria-label="Choose language">
@@ -409,27 +824,36 @@
 </header>
 
 <section class="hero" id="home">
-  <h1 data-i18n="heroTitle">Reliable Delivery. Every Step of the Way.</h1>
+  <div class="hero-content">
+    <span class="eyebrow" data-i18n="heroEyebrow">International Courier Solutions</span>
 
-  <p data-i18n="heroText">
-    Your trusted logistics partner for secure, efficient and dependable
-    shipment delivery. Stay informed about your shipment wherever it goes.
-  </p>
+    <h1 data-i18n="heroTitle">Moving Your World. Delivering With Confidence.</h1>
 
-  <a class="hero-button" href="#tracking" data-i18n="trackNow">
-    Track Your Shipment
-  </a>
+    <p data-i18n="heroText">
+      Your parcels matter. Track your shipment, follow its recorded journey
+      and contact our support team whenever you need assistance.
+    </p>
+
+    <div class="hero-actions">
+      <a class="primary-button" href="#tracking" data-i18n="trackNow">Track Your Shipment</a>
+      <a class="secondary-button" href="#services" data-i18n="exploreServices">Explore Our Services</a>
+    </div>
+  </div>
 </section>
 
 <main>
 
   <section class="tracking-card" id="tracking">
-    <h2 data-i18n="trackTitle">Track Your Shipment</h2>
-
-    <p data-i18n="trackDescription">
-      Enter your tracking number below to view your shipment status,
-      latest recorded location and delivery journey.
-    </p>
+    <div class="tracking-heading">
+      <div class="tracking-icon" aria-hidden="true">⌕</div>
+      <div>
+        <h2 data-i18n="trackTitle">Track Your Shipment</h2>
+        <p data-i18n="trackDescription">
+          Enter your tracking number to view the shipment status,
+          latest recorded location and available journey updates.
+        </p>
+      </div>
+    </div>
 
     <form class="tracking-form" id="trackingForm">
       <input
@@ -437,71 +861,85 @@
         id="trackingNumber"
         placeholder="Enter your tracking number"
         autocomplete="off"
+        aria-label="Tracking number"
         required
       >
-
       <button type="submit" id="trackButton" data-i18n="trackButton">
         Track Shipment
       </button>
     </form>
 
-    <div id="result" aria-live="polite"></div>
+    <div class="tracking-note" data-i18n="trackingNote">
+      Please enter the tracking number provided with your shipment details.
+    </div>
+
+    <div id="result" aria-live="polite" aria-atomic="true"></div>
   </section>
 
-  <section id="services">
-    <h2 class="section-title" data-i18n="servicesTitle">Our Services</h2>
+  <section class="services-section" id="services">
+    <div class="section-heading">
+      <span class="section-kicker" data-i18n="servicesKicker">What We Do</span>
+      <h2 class="section-title" data-i18n="servicesTitle">Our Services</h2>
+      <p class="section-description" data-i18n="servicesIntro">
+        Practical courier and shipment support designed to keep customers informed.
+      </p>
+    </div>
 
     <div class="services">
-
-      <div class="service-card">
+      <article class="service-card">
         <img
-          src="https://images.unsplash.com/photo-1620455800201-7f00aeef12ed?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"
-          alt="Courier worker loading parcels into a delivery van"
+          src="https://images.unsplash.com/photo-1620455800201-7f00aeef12ed?auto=format&fit=crop&fm=jpg&q=80&w=1000"
+          alt="Courier and parcel delivery operations"
           loading="lazy"
+          onerror="this.style.display='none'"
         >
         <div class="service-content">
-          <h3 data-i18n="fastTitle">Fast Delivery</h3>
+          <span class="service-number">01 / SERVICE</span>
+          <h3 data-i18n="fastTitle">Courier Delivery</h3>
           <p data-i18n="fastText">
             Dependable shipment handling and delivery services.
           </p>
         </div>
-      </div>
+      </article>
 
-      <div class="service-card">
+      <article class="service-card">
         <img
-          src="https://images.unsplash.com/photo-1672552228078-f88635bef06d?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"
+          src="https://images.unsplash.com/photo-1672552228078-f88635bef06d?auto=format&fit=crop&fm=jpg&q=80&w=1000"
           alt="Organised parcels and packages in a warehouse"
           loading="lazy"
+          onerror="this.style.display='none'"
         >
         <div class="service-content">
+          <span class="service-number">02 / SERVICE</span>
           <h3 data-i18n="trackingTitle">Shipment Tracking</h3>
           <p data-i18n="trackingText">
             Follow your shipment status and its latest recorded location.
           </p>
         </div>
-      </div>
+      </article>
 
-      <div class="service-card">
+      <article class="service-card">
         <img
-          src="https://images.unsplash.com/photo-1759272548470-d0686d071036?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"
-          alt="International cargo containers at a shipping port"
+          src="https://images.unsplash.com/photo-1759272548470-d0686d071036?auto=format&fit=crop&fm=jpg&q=80&w=1000"
+          alt="Cargo containers at a shipping port"
           loading="lazy"
+          onerror="this.style.display='none'"
         >
         <div class="service-content">
-          <h3 data-i18n="secureTitle">Secure Handling</h3>
+          <span class="service-number">03 / SERVICE</span>
+          <h3 data-i18n="secureTitle">Shipment Handling</h3>
           <p data-i18n="secureText">
             Careful handling and attention throughout the delivery process.
           </p>
         </div>
-      </div>
-
+      </article>
     </div>
   </section>
 
   <section class="about" id="about">
-    <div>
+    <div class="about-copy">
+      <span class="section-kicker" data-i18n="aboutKicker">Who We Are</span>
       <h2 data-i18n="aboutTitle">About SwiftHaul Logistics</h2>
-
       <p data-i18n="aboutText">
         Established in 2017, SwiftHaul Logistics is committed to providing
         reliable courier and logistics services. We believe in keeping
@@ -510,80 +948,128 @@
     </div>
 
     <img
-      src="https://images.unsplash.com/photo-1684695749267-233af13276d0?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"
-      alt="Warehouse storage racks with organised packages"
+      src="https://images.unsplash.com/photo-1684695749267-233af13276d0?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+      alt="Warehouse storage and logistics operations"
       loading="lazy"
+      onerror="this.style.display='none'"
     >
   </section>
 
   <section class="support" id="support">
-    <h2 data-i18n="supportTitle">Customer Support</h2>
+    <div class="support-content">
+      <span class="section-kicker" data-i18n="supportKicker">We're Here to Help</span>
+      <h2 data-i18n="supportTitle">Customer Support</h2>
 
-    <p data-i18n="supportText">
-      Need help with a shipment or have a question? Contact our support team.
-    </p>
+      <p data-i18n="supportText">
+        Need help with a shipment or have a question?
+        Contact our support team using the details below.
+      </p>
 
-    <p class="support-contact">
-      <a href="mailto:swifthaullogistics13@gmail.com">
-        swifthaullogistics13@gmail.com
-      </a>
-    </p>
+      <div class="support-links">
+        <a href="mailto:swifthaullogistics13@gmail.com">
+          <span aria-hidden="true">✉</span>
+          swifthaullogistics13@gmail.com
+        </a>
 
-    <p class="support-contact">
-      WhatsApp:
-      <a
-        class="whatsapp-link"
-        href="https://wa.me/12012943062"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        +1 201 294 3062
-      </a>
-    </p>
+        <a
+          class="whatsapp-link"
+          href="https://wa.me/12012943062"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span aria-hidden="true">◉</span>
+          WhatsApp: +1 201 294 3062
+        </a>
+      </div>
+    </div>
   </section>
 
 </main>
 
 <footer>
-  <p>© 2026 SwiftHaul Logistics. All rights reserved.</p>
-  <p data-i18n="footerText">Reliable Delivery. Every Step of the Way.</p>
-  <p class="photo-credit">
-    Illustrative photography via
-    <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>.
-  </p>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">SwiftHaul <span>Logistics</span></div>
+      <p class="footer-description" data-i18n="footerDescription">
+        Courier services and shipment tracking, with customer support to help
+        you stay informed about your delivery.
+      </p>
+    </div>
+
+    <div>
+      <div class="footer-heading" data-i18n="quickLinks">Quick Links</div>
+      <div class="footer-links">
+        <a href="#home" data-i18n="home">Home</a>
+        <a href="#tracking" data-i18n="tracking">Track Shipment</a>
+        <a href="#services" data-i18n="services">Services</a>
+        <a href="#about" data-i18n="aboutNav">About</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-heading" data-i18n="contactHeading">Contact</div>
+      <div class="footer-links">
+        <a href="mailto:swifthaullogistics13@gmail.com">swifthaullogistics13@gmail.com</a>
+        <a href="https://wa.me/12012943062" target="_blank" rel="noopener noreferrer">WhatsApp: +1 201 294 3062</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© <span id="year">2026</span> SwiftHaul Logistics. <span data-i18n="rights">All rights reserved.</span></span>
+    <span data-i18n="footerText">Moving Your World. Delivering With Confidence.</span>
+    <p class="photo-credit">
+      <span data-i18n="photoCredit">Illustrative photography via</span>
+      <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>.
+    </p>
+  </div>
 </footer>
 
 <script>
   const translations = {
     en: {
+      topMessage: "International courier solutions and shipment support",
       home: "Home",
       tracking: "Track Shipment",
       services: "Services",
+      aboutNav: "About",
       support: "Support",
-      heroTitle: "Reliable Delivery. Every Step of the Way.",
-      heroText: "Your trusted logistics partner for secure, efficient and dependable shipment delivery. Stay informed about your shipment wherever it goes.",
+      heroEyebrow: "International Courier Solutions",
+      heroTitle: "Moving Your World. Delivering With Confidence.",
+      heroText: "Your parcels matter. Track your shipment, follow its recorded journey and contact our support team whenever you need assistance.",
       trackNow: "Track Your Shipment",
+      exploreServices: "Explore Our Services",
       trackTitle: "Track Your Shipment",
-      trackDescription: "Enter your tracking number below to view your shipment status, latest recorded location and delivery journey.",
+      trackDescription: "Enter your tracking number to view the shipment status, latest recorded location and available journey updates.",
+      trackingNote: "Please enter the tracking number provided with your shipment details.",
       trackButton: "Track Shipment",
+      servicesKicker: "What We Do",
       servicesTitle: "Our Services",
-      fastTitle: "Fast Delivery",
+      servicesIntro: "Practical courier and shipment support designed to keep customers informed.",
+      fastTitle: "Courier Delivery",
       fastText: "Dependable shipment handling and delivery services.",
       trackingTitle: "Shipment Tracking",
       trackingText: "Follow your shipment status and its latest recorded location.",
-      secureTitle: "Secure Handling",
+      secureTitle: "Shipment Handling",
       secureText: "Careful handling and attention throughout the delivery process.",
+      aboutKicker: "Who We Are",
       aboutTitle: "About SwiftHaul Logistics",
       aboutText: "Established in 2017, SwiftHaul Logistics is committed to providing reliable courier and logistics services. We believe in keeping customers informed with shipment updates from collection to delivery.",
+      supportKicker: "We're Here to Help",
       supportTitle: "Customer Support",
-      supportText: "Need help with a shipment or have a question? Contact our support team.",
-      footerText: "Reliable Delivery. Every Step of the Way.",
-      number: "Tracking Number",
+      supportText: "Need help with a shipment or have a question? Contact our support team using the details below.",
+      footerDescription: "Courier services and shipment tracking, with customer support to help you stay informed about your delivery.",
+      quickLinks: "Quick Links",
+      contactHeading: "Contact",
+      rights: "All rights reserved.",
+      footerText: "Moving Your World. Delivering With Confidence.",
+      photoCredit: "Illustrative photography via",
+      number: "Enter your tracking number",
       status: "Shipment Status",
       origin: "Origin",
       destination: "Destination",
       eta: "Estimated Delivery",
-      currentLocation: "Latest Recorded Delivery Location",
+      currentLocation: "Latest Recorded Location",
       journey: "Shipment Journey",
       date: "Date",
       update: "Update",
@@ -592,33 +1078,50 @@
       notFound: "Tracking number not found. Please check the number and try again.",
       error: "Unable to retrieve shipment information. Please try again later.",
       loading: "Searching for your shipment...",
-      enter: "Please enter a tracking number."
+      enter: "Please enter a tracking number.",
+      unknown: "Unknown",
+      locationLabel: "Location",
+      shipmentUpdate: "Shipment update"
     },
 
     fr: {
+      topMessage: "Solutions de messagerie internationale et assistance",
       home: "Accueil",
       tracking: "Suivre un colis",
       services: "Services",
+      aboutNav: "À propos",
       support: "Assistance",
-      heroTitle: "Livraison fiable. À chaque étape.",
-      heroText: "Votre partenaire logistique de confiance pour des livraisons sûres et efficaces.",
+      heroEyebrow: "Solutions de messagerie internationale",
+      heroTitle: "Votre monde en mouvement. Livré en toute confiance.",
+      heroText: "Suivez votre colis, consultez les mises à jour enregistrées et contactez notre équipe si vous avez besoin d'aide.",
       trackNow: "Suivre votre colis",
+      exploreServices: "Découvrir nos services",
       trackTitle: "Suivre votre colis",
-      trackDescription: "Saisissez votre numéro de suivi pour consulter le statut et la localisation enregistrée de votre colis.",
+      trackDescription: "Saisissez votre numéro de suivi pour consulter le statut et les dernières mises à jour disponibles.",
+      trackingNote: "Saisissez le numéro de suivi fourni avec les informations de votre envoi.",
       trackButton: "Suivre le colis",
+      servicesKicker: "Nos activités",
       servicesTitle: "Nos services",
-      fastTitle: "Livraison rapide",
-      fastText: "Des services de livraison fiables.",
+      servicesIntro: "Des services de messagerie et un suivi pour tenir nos clients informés.",
+      fastTitle: "Livraison par coursier",
+      fastText: "Des services de traitement et de livraison fiables.",
       trackingTitle: "Suivi des colis",
       trackingText: "Consultez le statut et la dernière localisation enregistrée.",
-      secureTitle: "Transport sécurisé",
-      secureText: "Une attention particulière à chaque étape.",
+      secureTitle: "Traitement des colis",
+      secureText: "Une attention particulière tout au long du processus de livraison.",
+      aboutKicker: "Qui sommes-nous",
       aboutTitle: "À propos de SwiftHaul Logistics",
-      aboutText: "Fondée en 2017, SwiftHaul Logistics s'engage à fournir des services de messagerie et de logistique fiables.",
+      aboutText: "Fondée en 2017, SwiftHaul Logistics s'engage à fournir des services de messagerie et de logistique fiables. Nous tenons nos clients informés grâce aux mises à jour de leurs envois.",
+      supportKicker: "Nous sommes là pour vous aider",
       supportTitle: "Service client",
-      supportText: "Besoin d'aide ? Contactez notre équipe.",
-      footerText: "Livraison fiable. À chaque étape.",
-      number: "Numéro de suivi",
+      supportText: "Besoin d'aide avec un colis ou une question ? Contactez notre équipe avec les coordonnées ci-dessous.",
+      footerDescription: "Services de messagerie et suivi des colis, avec une assistance pour vous tenir informé.",
+      quickLinks: "Liens rapides",
+      contactHeading: "Contact",
+      rights: "Tous droits réservés.",
+      footerText: "Votre monde en mouvement. Livré en toute confiance.",
+      photoCredit: "Photographies illustratives via",
+      number: "Saisissez votre numéro de suivi",
       status: "Statut",
       origin: "Origine",
       destination: "Destination",
@@ -629,36 +1132,53 @@
       update: "Mise à jour",
       noLocation: "Localisation non mise à jour",
       noHistory: "Aucune mise à jour enregistrée.",
-      notFound: "Numéro de suivi introuvable.",
-      error: "Impossible de récupérer les informations.",
-      loading: "Recherche en cours...",
-      enter: "Veuillez saisir un numéro de suivi."
+      notFound: "Numéro de suivi introuvable. Veuillez vérifier le numéro.",
+      error: "Impossible de récupérer les informations. Veuillez réessayer.",
+      loading: "Recherche de votre colis...",
+      enter: "Veuillez saisir un numéro de suivi.",
+      unknown: "Inconnu",
+      locationLabel: "Lieu",
+      shipmentUpdate: "Mise à jour du colis"
     },
 
     es: {
+      topMessage: "Soluciones de mensajería internacional y asistencia",
       home: "Inicio",
       tracking: "Rastrear envío",
       services: "Servicios",
+      aboutNav: "Nosotros",
       support: "Ayuda",
-      heroTitle: "Entrega confiable. En cada paso.",
-      heroText: "Su socio logístico de confianza para entregas seguras y eficientes.",
+      heroEyebrow: "Soluciones de mensajería internacional",
+      heroTitle: "Movemos tu mundo. Entregamos con confianza.",
+      heroText: "Sigue tu envío, consulta las actualizaciones registradas y contacta con nuestro equipo cuando necesites ayuda.",
       trackNow: "Rastrear envío",
+      exploreServices: "Explorar servicios",
       trackTitle: "Rastrear su envío",
-      trackDescription: "Introduzca su número de seguimiento para consultar el estado y la última ubicación registrada.",
+      trackDescription: "Introduzca su número de seguimiento para consultar el estado y las últimas actualizaciones disponibles.",
+      trackingNote: "Introduzca el número de seguimiento proporcionado con los datos de su envío.",
       trackButton: "Rastrear envío",
+      servicesKicker: "Lo que hacemos",
       servicesTitle: "Nuestros servicios",
-      fastTitle: "Entrega rápida",
-      fastText: "Servicios de entrega confiables.",
+      servicesIntro: "Servicios de mensajería y seguimiento para mantener informados a nuestros clientes.",
+      fastTitle: "Entrega por mensajería",
+      fastText: "Servicios confiables de gestión y entrega de envíos.",
       trackingTitle: "Seguimiento de envíos",
       trackingText: "Consulte el estado y la última ubicación registrada.",
-      secureTitle: "Manejo seguro",
-      secureText: "Atención cuidadosa durante todo el proceso.",
+      secureTitle: "Gestión de envíos",
+      secureText: "Atención cuidadosa durante todo el proceso de entrega.",
+      aboutKicker: "Quiénes somos",
       aboutTitle: "Sobre SwiftHaul Logistics",
-      aboutText: "Fundada en 2017, SwiftHaul Logistics ofrece servicios de mensajería y logística confiables.",
+      aboutText: "Fundada en 2017, SwiftHaul Logistics está comprometida con ofrecer servicios confiables de mensajería y logística. Mantenemos a nuestros clientes informados mediante actualizaciones de sus envíos.",
+      supportKicker: "Estamos aquí para ayudar",
       supportTitle: "Atención al cliente",
-      supportText: "¿Necesita ayuda? Contacte con nuestro equipo.",
-      footerText: "Entrega confiable. En cada paso.",
-      number: "Número de seguimiento",
+      supportText: "¿Necesita ayuda con un envío o tiene alguna pregunta? Contacte con nuestro equipo.",
+      footerDescription: "Servicios de mensajería y seguimiento de envíos, con asistencia para mantenerle informado.",
+      quickLinks: "Enlaces rápidos",
+      contactHeading: "Contacto",
+      rights: "Todos los derechos reservados.",
+      footerText: "Movemos tu mundo. Entregamos con confianza.",
+      photoCredit: "Fotografías ilustrativas vía",
+      number: "Introduzca su número de seguimiento",
       status: "Estado del envío",
       origin: "Origen",
       destination: "Destino",
@@ -669,76 +1189,110 @@
       update: "Actualización",
       noLocation: "Ubicación aún no actualizada",
       noHistory: "No hay actualizaciones registradas.",
-      notFound: "No se encontró el número de seguimiento.",
-      error: "No se pudo obtener la información.",
+      notFound: "No se encontró el número de seguimiento. Compruebe el número.",
+      error: "No se pudo obtener la información. Inténtelo de nuevo.",
       loading: "Buscando su envío...",
-      enter: "Introduzca un número de seguimiento."
+      enter: "Introduzca un número de seguimiento.",
+      unknown: "Desconocido",
+      locationLabel: "Ubicación",
+      shipmentUpdate: "Actualización del envío"
     },
 
     de: {
+      topMessage: "Internationale Kurierlösungen und Sendungsunterstützung",
       home: "Startseite",
       tracking: "Sendung verfolgen",
       services: "Dienstleistungen",
+      aboutNav: "Über uns",
       support: "Support",
-      heroTitle: "Zuverlässige Lieferung. Bei jedem Schritt.",
-      heroText: "Ihr zuverlässiger Logistikpartner für sichere und effiziente Lieferungen.",
+      heroEyebrow: "Internationale Kurierlösungen",
+      heroTitle: "Wir bewegen Ihre Welt. Zuverlässig geliefert.",
+      heroText: "Verfolgen Sie Ihre Sendung, sehen Sie verfügbare Aktualisierungen und kontaktieren Sie unser Team, wenn Sie Hilfe benötigen.",
       trackNow: "Sendung verfolgen",
+      exploreServices: "Unsere Dienstleistungen",
       trackTitle: "Sendung verfolgen",
-      trackDescription: "Geben Sie Ihre Sendungsnummer ein, um Status und letzten erfassten Standort zu sehen.",
+      trackDescription: "Geben Sie Ihre Sendungsnummer ein, um den Status und verfügbare Aktualisierungen zu sehen.",
+      trackingNote: "Bitte geben Sie die Sendungsnummer aus Ihren Versandinformationen ein.",
       trackButton: "Sendung verfolgen",
+      servicesKicker: "Was wir tun",
       servicesTitle: "Unsere Dienstleistungen",
-      fastTitle: "Schnelle Lieferung",
-      fastText: "Zuverlässige Lieferdienste.",
+      servicesIntro: "Kurier- und Sendungsverfolgungsdienste, damit Kunden informiert bleiben.",
+      fastTitle: "Kurierzustellung",
+      fastText: "Zuverlässige Bearbeitung und Zustellung von Sendungen.",
       trackingTitle: "Sendungsverfolgung",
-      trackingText: "Sehen Sie Status und letzten erfassten Standort.",
-      secureTitle: "Sichere Handhabung",
+      trackingText: "Sehen Sie den Status und den letzten erfassten Standort.",
+      secureTitle: "Sendungsbearbeitung",
       secureText: "Sorgfältige Behandlung während des gesamten Lieferprozesses.",
+      aboutKicker: "Wer wir sind",
       aboutTitle: "Über SwiftHaul Logistics",
-      aboutText: "SwiftHaul Logistics wurde 2017 gegründet und bietet zuverlässige Kurier- und Logistikdienste.",
+      aboutText: "SwiftHaul Logistics wurde 2017 gegründet und setzt sich für zuverlässige Kurier- und Logistikdienste ein. Wir halten Kunden mit Sendungsaktualisierungen auf dem Laufenden.",
+      supportKicker: "Wir helfen Ihnen gerne",
       supportTitle: "Kundenservice",
-      supportText: "Benötigen Sie Hilfe? Kontaktieren Sie unser Team.",
-      footerText: "Zuverlässige Lieferung. Bei jedem Schritt.",
-      number: "Sendungsnummer",
+      supportText: "Benötigen Sie Hilfe zu einer Sendung oder haben Sie eine Frage? Kontaktieren Sie unser Team.",
+      footerDescription: "Kurierdienste und Sendungsverfolgung mit Kundenservice für aktuelle Informationen zu Ihrer Lieferung.",
+      quickLinks: "Schnellzugriff",
+      contactHeading: "Kontakt",
+      rights: "Alle Rechte vorbehalten.",
+      footerText: "Wir bewegen Ihre Welt. Zuverlässig geliefert.",
+      photoCredit: "Illustrative Fotos über",
+      number: "Sendungsnummer eingeben",
       status: "Sendungsstatus",
-      origin: "Absenderort",
+      origin: "Ursprung",
       destination: "Zielort",
       eta: "Voraussichtliche Lieferung",
-      currentLocation: "Letzter erfasster Lieferstandort",
+      currentLocation: "Letzter erfasster Standort",
       journey: "Sendungsverlauf",
       date: "Datum",
       update: "Aktualisierung",
       noLocation: "Standort noch nicht aktualisiert",
       noHistory: "Noch keine Aktualisierungen vorhanden.",
-      notFound: "Sendungsnummer nicht gefunden.",
-      error: "Sendungsinformationen konnten nicht geladen werden.",
+      notFound: "Sendungsnummer nicht gefunden. Bitte überprüfen Sie die Nummer.",
+      error: "Sendungsinformationen konnten nicht geladen werden. Bitte erneut versuchen.",
       loading: "Sendung wird gesucht...",
-      enter: "Bitte geben Sie eine Sendungsnummer ein."
+      enter: "Bitte geben Sie eine Sendungsnummer ein.",
+      unknown: "Unbekannt",
+      locationLabel: "Standort",
+      shipmentUpdate: "Sendungsaktualisierung"
     },
 
     pt: {
+      topMessage: "Soluções internacionais de courier e suporte de envios",
       home: "Início",
       tracking: "Rastrear envio",
       services: "Serviços",
+      aboutNav: "Sobre",
       support: "Suporte",
-      heroTitle: "Entrega confiável. Em cada etapa.",
-      heroText: "Seu parceiro logístico de confiança para entregas seguras e eficientes.",
+      heroEyebrow: "Soluções internacionais de courier",
+      heroTitle: "Movemos o seu mundo. Entregamos com confiança.",
+      heroText: "Acompanhe seu envio, consulte as atualizações registradas e entre em contato com nossa equipe quando precisar.",
       trackNow: "Rastrear envio",
+      exploreServices: "Conheça nossos serviços",
       trackTitle: "Rastrear seu envio",
-      trackDescription: "Digite seu número de rastreamento para consultar o status e a última localização registrada.",
+      trackDescription: "Digite seu número de rastreamento para consultar o status e as atualizações disponíveis.",
+      trackingNote: "Digite o número de rastreamento fornecido com os dados do seu envio.",
       trackButton: "Rastrear envio",
+      servicesKicker: "O que fazemos",
       servicesTitle: "Nossos serviços",
-      fastTitle: "Entrega rápida",
-      fastText: "Serviços de entrega confiáveis.",
+      servicesIntro: "Serviços de courier e rastreamento para manter os clientes informados.",
+      fastTitle: "Entrega por courier",
+      fastText: "Serviços confiáveis de manuseio e entrega de envios.",
       trackingTitle: "Rastreamento de envios",
       trackingText: "Consulte o status e a última localização registrada.",
-      secureTitle: "Manuseio seguro",
+      secureTitle: "Manuseio de envios",
       secureText: "Cuidado durante todo o processo de entrega.",
+      aboutKicker: "Quem somos",
       aboutTitle: "Sobre a SwiftHaul Logistics",
-      aboutText: "Fundada em 2017, a SwiftHaul Logistics oferece serviços confiáveis de courier e logística.",
+      aboutText: "Fundada em 2017, a SwiftHaul Logistics está comprometida em oferecer serviços confiáveis de courier e logística. Mantemos os clientes informados com atualizações dos envios.",
+      supportKicker: "Estamos aqui para ajudar",
       supportTitle: "Atendimento ao cliente",
-      supportText: "Precisa de ajuda? Entre em contato com nossa equipe.",
-      footerText: "Entrega confiável. Em cada etapa.",
-      number: "Número de rastreamento",
+      supportText: "Precisa de ajuda com um envio ou tem alguma dúvida? Entre em contato com nossa equipe.",
+      footerDescription: "Serviços de courier e rastreamento de envios, com suporte para manter você informado.",
+      quickLinks: "Links rápidos",
+      contactHeading: "Contato",
+      rights: "Todos os direitos reservados.",
+      footerText: "Movemos o seu mundo. Entregamos com confiança.",
+      photoCredit: "Fotografias ilustrativas via",
+      number: "Digite seu número de rastreamento",
       status: "Status do envio",
       origin: "Origem",
       destination: "Destino",
@@ -749,36 +1303,53 @@
       update: "Atualização",
       noLocation: "Localização ainda não atualizada",
       noHistory: "Nenhuma atualização registrada.",
-      notFound: "Número de rastreamento não encontrado.",
-      error: "Não foi possível obter as informações.",
+      notFound: "Número de rastreamento não encontrado. Verifique o número.",
+      error: "Não foi possível obter as informações. Tente novamente.",
       loading: "Procurando seu envio...",
-      enter: "Digite um número de rastreamento."
+      enter: "Digite um número de rastreamento.",
+      unknown: "Desconhecido",
+      locationLabel: "Localização",
+      shipmentUpdate: "Atualização do envio"
     },
 
     it: {
+      topMessage: "Soluzioni internazionali di corriere e assistenza spedizioni",
       home: "Home",
       tracking: "Traccia spedizione",
       services: "Servizi",
+      aboutNav: "Chi siamo",
       support: "Assistenza",
-      heroTitle: "Consegne affidabili. In ogni fase.",
-      heroText: "Il vostro partner logistico di fiducia per consegne sicure ed efficienti.",
+      heroEyebrow: "Soluzioni internazionali di corriere",
+      heroTitle: "Muoviamo il tuo mondo. Consegniamo con fiducia.",
+      heroText: "Segui la tua spedizione, consulta gli aggiornamenti registrati e contatta il nostro team quando hai bisogno di assistenza.",
       trackNow: "Traccia la spedizione",
+      exploreServices: "Scopri i nostri servizi",
       trackTitle: "Traccia la spedizione",
-      trackDescription: "Inserisci il numero di tracciamento per vedere lo stato e l'ultima posizione registrata.",
+      trackDescription: "Inserisci il numero di tracciamento per consultare lo stato e gli aggiornamenti disponibili.",
+      trackingNote: "Inserisci il numero di tracciamento fornito con i dettagli della spedizione.",
       trackButton: "Traccia spedizione",
+      servicesKicker: "Cosa facciamo",
       servicesTitle: "I nostri servizi",
-      fastTitle: "Consegna rapida",
-      fastText: "Servizi di consegna affidabili.",
+      servicesIntro: "Servizi di corriere e tracciamento per tenere informati i clienti.",
+      fastTitle: "Consegna tramite corriere",
+      fastText: "Servizi affidabili di gestione e consegna delle spedizioni.",
       trackingTitle: "Tracciamento spedizioni",
       trackingText: "Consulta lo stato e l'ultima posizione registrata.",
-      secureTitle: "Gestione sicura",
+      secureTitle: "Gestione spedizioni",
       secureText: "Attenzione durante tutto il processo di consegna.",
+      aboutKicker: "Chi siamo",
       aboutTitle: "Informazioni su SwiftHaul Logistics",
-      aboutText: "Fondata nel 2017, SwiftHaul Logistics offre servizi di corriere e logistica affidabili.",
+      aboutText: "Fondata nel 2017, SwiftHaul Logistics si impegna a offrire servizi affidabili di corriere e logistica. Teniamo informati i clienti con aggiornamenti sulle spedizioni.",
+      supportKicker: "Siamo qui per aiutarti",
       supportTitle: "Assistenza clienti",
-      supportText: "Hai bisogno di aiuto? Contatta il nostro team.",
-      footerText: "Consegne affidabili. In ogni fase.",
-      number: "Numero di tracciamento",
+      supportText: "Hai bisogno di aiuto con una spedizione o hai una domanda? Contatta il nostro team.",
+      footerDescription: "Servizi di corriere e tracciamento spedizioni, con assistenza per tenerti informato.",
+      quickLinks: "Collegamenti rapidi",
+      contactHeading: "Contatti",
+      rights: "Tutti i diritti riservati.",
+      footerText: "Muoviamo il tuo mondo. Consegniamo con fiducia.",
+      photoCredit: "Fotografie illustrative tramite",
+      number: "Inserisci il numero di tracciamento",
       status: "Stato della spedizione",
       origin: "Origine",
       destination: "Destinazione",
@@ -789,10 +1360,13 @@
       update: "Aggiornamento",
       noLocation: "Posizione non ancora aggiornata",
       noHistory: "Nessun aggiornamento registrato.",
-      notFound: "Numero di tracciamento non trovato.",
-      error: "Impossibile recuperare le informazioni.",
+      notFound: "Numero di tracciamento non trovato. Controlla il numero.",
+      error: "Impossibile recuperare le informazioni. Riprova più tardi.",
       loading: "Ricerca della spedizione...",
-      enter: "Inserisci un numero di tracciamento."
+      enter: "Inserisci un numero di tracciamento.",
+      unknown: "Sconosciuto",
+      locationLabel: "Posizione",
+      shipmentUpdate: "Aggiornamento della spedizione"
     }
   };
 
@@ -807,7 +1381,7 @@
     document.querySelectorAll("[data-i18n]").forEach(function(element) {
       const key = element.getAttribute("data-i18n");
 
-      if (words[key]) {
+      if (Object.prototype.hasOwnProperty.call(words, key)) {
         element.textContent = words[key];
       }
     });
@@ -818,6 +1392,8 @@
   document.getElementById("language").addEventListener("change", function() {
     translatePage(this.value);
   });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
 
   function addDetail(container, label, value) {
     if (value === undefined || value === null || value === "") return;
@@ -877,7 +1453,7 @@
 
     statusPill.className = "status-pill";
     statusPill.textContent =
-      words.status + ": " + (shipment.status || "Unknown");
+      words.status + ": " + (shipment.status || words.unknown);
 
     status.appendChild(statusPill);
     card.appendChild(status);
@@ -910,13 +1486,13 @@
         const eventStatus = document.createElement("p");
         const eventStrong = document.createElement("strong");
 
-        eventStrong.textContent = event.status || "Shipment update";
+        eventStrong.textContent = event.status || words.shipmentUpdate;
         eventStatus.appendChild(eventStrong);
         entry.appendChild(eventStatus);
 
         if (event.location) {
           const location = document.createElement("p");
-          location.textContent = "Location: " + event.location;
+          location.textContent = words.locationLabel + ": " + event.location;
           entry.appendChild(location);
         }
 
@@ -927,7 +1503,7 @@
           date.textContent = words.date + ": " +
             (isNaN(parsedDate.getTime())
               ? event.event_time
-              : parsedDate.toLocaleString());
+              : parsedDate.toLocaleString(currentLanguage));
 
           entry.appendChild(date);
         }
@@ -968,7 +1544,13 @@
         "/api/track/" + encodeURIComponent(trackingNumber)
       );
 
-      const data = await response.json();
+      let data;
+
+      try {
+        data = await response.json();
+      } catch (parseError) {
+        throw new Error("Invalid server response");
+      }
 
       if (!response.ok) {
         result.textContent = data.error || words.notFound;
