@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102b50">
-  <meta name="description" content="SwiftHaul Logistics provides reliable courier services and shipment tracking worldwide.">
+  <meta name="description" content="SwiftHaul Logistics provides courier services and shipment tracking worldwide.">
   <title>SwiftHaul Logistics | Worldwide Shipment Tracking</title>
   <link rel="manifest" href="/manifest.json">
 
@@ -79,10 +79,14 @@
     }
 
     .hero {
-      background: linear-gradient(130deg, #102b50, #1769aa);
+      background:
+        linear-gradient(90deg, rgba(10, 30, 58, .88), rgba(16, 43, 80, .52)),
+        url("https://images.unsplash.com/photo-1700716465891-9e5e9f501d7d?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000");
+      background-size: cover;
+      background-position: center;
       color: white;
       text-align: center;
-      padding: 75px 20px 85px;
+      padding: 100px 20px 115px;
     }
 
     .hero h1 {
@@ -130,10 +134,7 @@
       position: relative;
     }
 
-    .tracking-card h2 {
-      color: var(--navy);
-      margin-top: 0;
-    }
+    .tracking-card h2 { color: var(--navy); margin-top: 0; }
 
     .tracking-form {
       display: flex;
@@ -162,11 +163,7 @@
     }
 
     button:hover { background: var(--navy); }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
+    button:disabled { opacity: .6; cursor: wait; }
 
     #result { margin-top: 24px; }
 
@@ -177,10 +174,7 @@
       background: #fbfdff;
     }
 
-    .tracking-result h3 {
-      color: var(--navy);
-      margin: 12px 0;
-    }
+    .tracking-result h3 { color: var(--navy); margin: 12px 0; }
 
     .location-box {
       background: #eaf4ff;
@@ -274,32 +268,61 @@
 
     .service-card {
       background: white;
-      padding: 24px;
       border-radius: 11px;
-      box-shadow: 0 3px 15px rgba(16, 43, 80, .06);
+      box-shadow: 0 3px 15px rgba(16, 43, 80, .08);
+      overflow: hidden;
       text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease;
     }
 
-    .service-icon { font-size: 34px; }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(16, 43, 80, .13);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-content { padding: 20px 22px 24px; }
 
     .service-card h3 {
       color: var(--navy);
-      margin-bottom: 8px;
+      margin: 0 0 8px;
     }
 
     .service-card p {
       color: var(--muted);
       font-size: 14px;
+      margin: 0;
     }
 
     .about {
       background: white;
-      padding: 28px;
+      padding: 25px;
       border-radius: 12px;
       margin-bottom: 35px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: center;
     }
 
-    .about h2 { color: var(--navy); }
+    .about img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .about h2 {
+      color: var(--navy);
+      margin-top: 0;
+    }
 
     .support {
       background: var(--navy);
@@ -319,10 +342,7 @@
     }
 
     .support-contact { margin: 12px 0; }
-
-    .support .whatsapp-link {
-      color: #25D366;
-    }
+    .support .whatsapp-link { color: #25D366; }
 
     footer {
       background: #0b1e38;
@@ -334,11 +354,27 @@
 
     footer p { margin: 5px; }
 
+    .photo-credit {
+      font-size: 11px;
+      color: #aebed1;
+      margin-top: 12px;
+    }
+
+    .photo-credit a {
+      color: #c9e6ff;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+      .about { grid-template-columns: 1fr; }
+      .about img { height: 220px; }
+    }
+
     @media (max-width: 600px) {
       header { padding: 16px; }
       .header-inner { align-items: flex-start; }
       nav { gap: 12px; }
-      .hero { padding: 65px 18px 80px; }
+      .hero { padding: 75px 18px 90px; }
       .tracking-card { padding: 20px; }
       .tracking-form { flex-direction: column; }
 
@@ -418,40 +454,66 @@
     <div class="services">
 
       <div class="service-card">
-        <div class="service-icon">🚚</div>
-        <h3 data-i18n="fastTitle">Fast Delivery</h3>
-        <p data-i18n="fastText">
-          Dependable shipment handling and delivery services.
-        </p>
+        <img
+          src="https://images.unsplash.com/photo-1620455800201-7f00aeef12ed?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"
+          alt="Courier worker loading parcels into a delivery van"
+          loading="lazy"
+        >
+        <div class="service-content">
+          <h3 data-i18n="fastTitle">Fast Delivery</h3>
+          <p data-i18n="fastText">
+            Dependable shipment handling and delivery services.
+          </p>
+        </div>
       </div>
 
       <div class="service-card">
-        <div class="service-icon">📦</div>
-        <h3 data-i18n="trackingTitle">Shipment Tracking</h3>
-        <p data-i18n="trackingText">
-          Follow your shipment status and its latest recorded location.
-        </p>
+        <img
+          src="https://images.unsplash.com/photo-1672552228078-f88635bef06d?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"
+          alt="Organised parcels and packages in a warehouse"
+          loading="lazy"
+        >
+        <div class="service-content">
+          <h3 data-i18n="trackingTitle">Shipment Tracking</h3>
+          <p data-i18n="trackingText">
+            Follow your shipment status and its latest recorded location.
+          </p>
+        </div>
       </div>
 
       <div class="service-card">
-        <div class="service-icon">🔒</div>
-        <h3 data-i18n="secureTitle">Secure Handling</h3>
-        <p data-i18n="secureText">
-          Careful handling and attention throughout the delivery process.
-        </p>
+        <img
+          src="https://images.unsplash.com/photo-1759272548470-d0686d071036?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"
+          alt="International cargo containers at a shipping port"
+          loading="lazy"
+        >
+        <div class="service-content">
+          <h3 data-i18n="secureTitle">Secure Handling</h3>
+          <p data-i18n="secureText">
+            Careful handling and attention throughout the delivery process.
+          </p>
+        </div>
       </div>
 
     </div>
   </section>
 
   <section class="about" id="about">
-    <h2 data-i18n="aboutTitle">About SwiftHaul Logistics</h2>
+    <div>
+      <h2 data-i18n="aboutTitle">About SwiftHaul Logistics</h2>
 
-    <p data-i18n="aboutText">
-      Established in 2017, SwiftHaul Logistics is committed to providing
-      reliable courier and logistics services. We believe in keeping
-      customers informed with shipment updates from collection to delivery.
-    </p>
+      <p data-i18n="aboutText">
+        Established in 2017, SwiftHaul Logistics is committed to providing
+        reliable courier and logistics services. We believe in keeping
+        customers informed with shipment updates from collection to delivery.
+      </p>
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1684695749267-233af13276d0?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"
+      alt="Warehouse storage racks with organised packages"
+      loading="lazy"
+    >
   </section>
 
   <section class="support" id="support">
@@ -485,6 +547,10 @@
 <footer>
   <p>© 2026 SwiftHaul Logistics. All rights reserved.</p>
   <p data-i18n="footerText">Reliable Delivery. Every Step of the Way.</p>
+  <p class="photo-credit">
+    Illustrative photography via
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>.
+  </p>
 </footer>
 
 <script>
@@ -746,8 +812,7 @@
       }
     });
 
-    document.getElementById("trackingNumber").placeholder =
-      words.number;
+    document.getElementById("trackingNumber").placeholder = words.number;
   }
 
   document.getElementById("language").addEventListener("change", function() {
@@ -785,10 +850,7 @@
     title.textContent = words.trackTitle;
     card.appendChild(title);
 
-    const events = Array.isArray(shipment.events)
-      ? shipment.events
-      : [];
-
+    const events = Array.isArray(shipment.events) ? shipment.events : [];
     const latestEvent = events.length ? events[0] : null;
 
     const currentLocation =
